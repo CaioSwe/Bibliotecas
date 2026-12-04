@@ -102,6 +102,11 @@ void Image_SetRotation(ImageObject img, float rotation){
     imgobj->rotation = rotation;
 }
 
+void Image_FlipY(ImageObject img){
+    ImageObjectStr* imgobj = (ImageObjectStr*)img;
+    imgobj->destination.height = -imgobj->destination.height;
+}
+
 void Image_SetDestination(ImageObject img, Rectangle destination){
     ImageObjectStr* imgobj = (ImageObjectStr*)img;
     imgobj->destination = destination;

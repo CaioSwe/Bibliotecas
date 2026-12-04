@@ -67,6 +67,13 @@ void Image_ApplyScale(ImageObject img, float scale);
 void Image_SetRotation(ImageObject img, float rotation);
 
 /**
+ * @brief Rotaciona a imagem no eixo Y.
+ * @param img O objeto de imagem a ser modificado.
+ * @return Nao ha' retorno de algum valor.
+ */
+void Image_FlipY(ImageObject img);
+
+/**
  * @brief Define o retangulo de destino para o desenho da imagem.
  * @param img O objeto de imagem a ser modificado.
  * @param destination Retangulo que define a a'rea onde a imagem sera' desenhada na tela.

@@ -37,6 +37,7 @@ float fclamp(float value, float minBound, float maxBound){
 
 void DrawArrow(Vector2 start, Vector2 end, float headLength, float headWidth, float backOffset, Color color){
     Vector2 direction = Vector2Subtract(end, start);
+    
     float length = Vector2Length(direction);
     if (length < 1.0f) return;
 
@@ -47,7 +48,6 @@ void DrawArrow(Vector2 start, Vector2 end, float headLength, float headWidth, fl
 
     DrawLineEx(b, a, 2.0f, color);
 
-    // Perpendicular for arrowhead
     Vector2 perpendicular = {-normalizedDirection.y, normalizedDirection.x};
 
     Vector2 basePoint = Vector2Subtract(a, Vector2Scale(normalizedDirection, headLength));
@@ -56,30 +56,26 @@ void DrawArrow(Vector2 start, Vector2 end, float headLength, float headWidth, fl
     Vector2 pointB = Vector2Subtract(basePoint, Vector2Scale(perpendicular, headWidth));
     Vector2 pointC = a;
 
-    // Determine tip, left, right
     Vector2 tip, left, right;
 
-    // 1️⃣ Tip is lowest Y
-    if (pointC.y <= pointA.y && pointC.y <= pointB.y) tip = pointC;
-    else if (pointA.y <= pointC.y && pointA.y <= pointB.y) tip = pointA;
+    if(pointC.y <= pointA.y && pointC.y <= pointB.y) tip = pointC;
+    else if(pointA.y <= pointC.y && pointA.y <= pointB.y) tip = pointA;
     else tip = pointB;
 
-    // 2️⃣ Right is highest X among remaining points
-    if ((tip.x != pointC.x && pointC.x > pointA.x && pointC.x > pointB.x)) right = pointC;
-    else if ((tip.x != pointA.x && pointA.x > pointC.x && pointA.x > pointB.x)) right = pointA;
+    if((tip.x != pointC.x && pointC.x > pointA.x && pointC.x > pointB.x)) right = pointC;
+    else if((tip.x != pointA.x && pointA.x > pointC.x && pointA.x > pointB.x)) right = pointA;
     else right = pointB;
 
-    // 3️⃣ Left is the remaining point
-    if ((tip.x != pointC.x && right.x != pointC.x)) left = pointC;
-    else if ((tip.x != pointA.x && right.x != pointA.x)) left = pointA;
+    if((tip.x != pointC.x && right.x != pointC.x)) left = pointC;
+    else if((tip.x != pointA.x && right.x != pointA.x)) left = pointA;
     else left = pointB;
 
-    if (Vector2Equals(tip, right)){
+    if(Vector2Equals(tip, right)){
         right = left;
         left = pointA;
     }
 
-    if (Vector2Equals(tip, left)){
+    if(Vector2Equals(tip, left)){
         left = pointA;
     }
 
@@ -93,10 +89,33 @@ void DrawArrow(Vector2 start, Vector2 end, float headLength, float headWidth, fl
     DrawLineEx(pointC, pointB, 2.0f, color);
 }
 
+void DrawRectangleAlpha(Rectangle rec, float f, Color color){
+    Color t = Fade(color, 0.0f);
+
+    float ix = rec.x + f;
+    float iy = rec.y + f;
+    float iw = rec.width - 2*f;
+    float ih = rec.height - 2*f;
+
+    DrawRectangle((int)ix, (int)iy, (int)iw, (int)ih, color);
+
+    DrawRectangleGradientV((int)ix, (int)rec.y, (int)iw, (int)f, t, color);
+    DrawRectangleGradientV((int)ix, (int)(iy + ih), (int)iw, (int)f, color, t);
+    DrawRectangleGradientH((int)rec.x, (int)iy, (int)f, (int)ih, t, color);
+    DrawRectangleGradientH((int)(ix + iw), (int)iy, (int)f, (int)ih, color, t);
+
+    DrawRectangleGradientEx((Rectangle){rec.x, rec.y, f, f}, t, t, color, t);
+    DrawRectangleGradientEx((Rectangle){ix + iw, rec.y, f, f}, t, color, t, t);
+    DrawRectangleGradientEx((Rectangle){rec.x, iy + ih, f, f}, t, t, t, color);
+    DrawRectangleGradientEx((Rectangle){ix + iw, iy + ih, f, f}, color, t, t, t);
+}
+
 Vector2 getRectCenter(Rectangle rectangle){
     Vector2 center;
+    
     center.x = rectangle.x + rectangle.width / 2.0f;
     center.y = rectangle.y + rectangle.height / 2.0f;
+
     return center;
 }
 

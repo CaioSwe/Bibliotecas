@@ -76,6 +76,15 @@ float fclamp(float value, float minBound, float maxBound);
 void DrawArrow(Vector2 start, Vector2 end, float headLength, float headWidth, float backOffset, Color color);
 
 /**
+ * @brief Desenha um retangulo com bordas de transicao.
+ * @param rec Retangulo a ser desenhado.
+ * @param f Fator de transicao.
+ * @param color Cor do retangulo.
+ * @return Nao ha' retorno de algum valor.
+ */
+void DrawRectangleAlpha(Rectangle rec, float f, Color color);
+
+/**
  * @brief Calcula a coordenada central de um retangulo.
  * @param rectangle O retangulo de referencia.
  * @return Retorna a coordenada correspondente ao centro do retângulo.

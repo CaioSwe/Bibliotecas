@@ -35,8 +35,8 @@ Gif Gif_Init(const char* gifPath, float fps){
     return g;
 }
 
-void Gif_Update(Gif bg, float deltaTime){
-    GifStr* g = (GifStr*)bg;
+void Gif_Update(Gif gif, float deltaTime){
+    GifStr* g = (GifStr*)gif;
     if(g == NULL) return;
 
     g->timer += deltaTime;
@@ -50,8 +50,8 @@ void Gif_Update(Gif bg, float deltaTime){
     UpdateTexture(g->tex, (unsigned char*)g->img.data + g->frameBytes * g->current);
 }
 
-void Gif_Draw(Gif bg, Color tint){
-    GifStr* g = (GifStr*)bg;
+void Gif_Draw(Gif gif){
+    GifStr* g = (GifStr*)gif;
     if(g == NULL) return;
 
     // "Cover": escala ate' preencher a tela e corta o que sobrar (o GIF e' 4:3, a tela e' 2:1)
@@ -63,11 +63,11 @@ void Gif_Draw(Gif bg, Color tint){
     Rectangle src = {(g->tex.width - srcW) / 2.0f, (g->tex.height - srcH) / 2.0f, srcW, srcH};
     Rectangle dst = {0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
 
-    DrawTexturePro(g->tex, src, dst, (Vector2){0, 0}, 0.0f, tint);
+    DrawTexturePro(g->tex, src, dst, (Vector2){0, 0}, 0.0f, WHITE);
 }
 
-void Gif_Free(Gif bg){
-    GifStr* g = (GifStr*)bg;
+void Gif_Free(Gif gif){
+    GifStr* g = (GifStr*)gif;
     if(g == NULL) return;
 
     UnloadTexture(g->tex);

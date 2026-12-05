@@ -35,7 +35,7 @@ Gif Gif_Init(const char* gifPath, float fps){
     return g;
 }
 
-void Gif_Update(GIf bg, float deltaTime){
+void Gif_Update(Gif bg, float deltaTime){
     GifStr* g = (GifStr*)bg;
     if(g == NULL) return;
 
@@ -50,7 +50,7 @@ void Gif_Update(GIf bg, float deltaTime){
     UpdateTexture(g->tex, (unsigned char*)g->img.data + g->frameBytes * g->current);
 }
 
-void Gif_Draw(GIf bg, Color tint){
+void Gif_Draw(Gif bg, Color tint){
     GifStr* g = (GifStr*)bg;
     if(g == NULL) return;
 
@@ -66,7 +66,7 @@ void Gif_Draw(GIf bg, Color tint){
     DrawTexturePro(g->tex, src, dst, (Vector2){0, 0}, 0.0f, tint);
 }
 
-void Gif_Free(GIf bg){
+void Gif_Free(Gif bg){
     GifStr* g = (GifStr*)bg;
     if(g == NULL) return;
 

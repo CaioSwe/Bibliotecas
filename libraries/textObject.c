@@ -134,8 +134,8 @@ void Text_CentralizeOnPoint(TextObject txtObj, Vector2 position){
 
     Vector2 txtDim = MeasureTextEx(Text_getFont(txtObj), TextFormat("%s", txt->text), txt->fontsize, txt->spacing);
 
-    txt->position.x = position.x - txtDim.x - txt->padding;
-    txt->position.y = position.y - txtDim.y - txt->padding;
+    txt->position.x = position.x - (txtDim.x/2) - txt->padding;
+    txt->position.y = position.y - (txtDim.y/2) - txt->padding;
 
     if(txt->txtAnim){
         Animation_SetPosition(txt->txtAnim->x->animation, txt->position);

@@ -71,6 +71,14 @@ void Text_Scale(TextObject txtObj, float scaling);
 void Text_SetPosition(TextObject txtObj, Vector2 position);
 
 /**
+ * @brief Define a posicao absoluta do texto no espaco 2D centralizado com base no tamanho do texto.
+ * @param txtObj O objeto de texto a ser modificado.
+ * @param position Vetor Vector2 contendo as coordenadas X e Y.
+ * @return Nao ha' retorno de algum valor.
+ */
+void Text_CentralizeOnPoint(TextObject txtObj, Vector2 position);
+
+/**
  * @brief Define a cor do texto.
  * @param txtObj O objeto de texto a ser modificado.
  * @param color A nova cor do texto.
@@ -158,6 +166,13 @@ void Text_DrawAnimated(TextObject txtObj, float deltaTime);
  * @return Retorna o valor inteiro correspondente ao ID.
  */
 int Text_getId(TextObject txtObj);
+
+/**
+ * @brief Obtém a fonte atual do objeto de texto.
+ * @param txtObj O objeto de texto escolhido.
+ * @return Retorna a fonte associada.
+ */
+Font Text_getFont(TextObject txtObj);
 
 /**
  * @brief Obtém o retangulo delimitador (Bounding Box) do texto.

@@ -83,7 +83,9 @@ TextObject Text_Copy(TextObject txtObj){
 
 static void Text_UpdateRec(TextObject txtObj){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
-    txt->boundingBox = (Rectangle){txt->position.x - txt->padding, txt->position.y - txt->padding, MeasureText(txt->text, txt->fontsize) + txt->padding * 2, txt->fontsize + txt->padding * 2};
+
+    Vector2 txtDim = MeasureTextEx(Text_getFont(txtObj), TextFormat("%s", txt->text), txt->fontsize, txt->spacing);
+    txt->boundingBox = (Rectangle){txt->position.x - txt->padding, txt->position.y - txt->padding, txtDim.x + txt->padding * 2, txtDim.y + txt->padding * 2};
 }
 
 void Text_Set(TextObject txtObj, const char* text){
@@ -127,6 +129,22 @@ void Text_SetPosition(TextObject txtObj, Vector2 position){
     }
 }
 
+void Text_CentralizeOnPoint(TextObject txtObj, Vector2 position){
+    TextObjectStr* txt = (TextObjectStr*)txtObj;
+
+    Vector2 txtDim = MeasureTextEx(Text_getFont(txtObj), TextFormat("%s", txt->text), txt->fontsize, txt->spacing);
+
+    txt->position.x = position.x - txtDim.x - txt->padding;
+    txt->position.y = position.y - txtDim.y - txt->padding;
+
+    if(txt->txtAnim){
+        Animation_SetPosition(txt->txtAnim->x->animation, txt->position);
+        Animation_SetPosition(txt->txtAnim->y->animation, txt->position);
+    }
+
+    Text_UpdateRec(txtObj);
+}
+
 void Text_SetColor(TextObject txtObj, Color color){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
     txt->color = color;
@@ -159,11 +177,15 @@ void Text_MoveDelta(TextObject txtObj, Vector2 delta){
 void Text_AssignBitmapFont(TextObject txtObj, Font* font){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
     txt->fontBitmap = font;
+
+    Text_UpdateRec(txtObj);
 }
 
 void Text_AssignTrueTypeFont(TextObject txtObj, Font* font){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
     txt->fontTrueType = font;
+
+    Text_UpdateRec(txtObj);
 }
 
 static TextAnimationResourcesStr* Text_InitAnimationResources(TextObjectStr* txt, interpolationFunction interFunc, float letterDelta){
@@ -244,6 +266,11 @@ void Text_DrawAnimated(TextObject txtObj, float deltaTime){
 int Text_getId(TextObject txtObj){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
     return txt->id;
+}
+
+Font Text_getFont(TextObject txtObj){
+    TextObjectStr* txt = (TextObjectStr*)txtObj;
+    return (txt->fontTrueType ? *txt->fontTrueType : (txt->fontBitmap ? *txt->fontBitmap : GetFontDefault()));
 }
 
 Rectangle Text_getRectangle(TextObject txtObj){

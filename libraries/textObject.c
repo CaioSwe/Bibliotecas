@@ -300,7 +300,14 @@ float Text_getPadding(TextObject txtObj){
 
 static void Text_FreeInstance(TextObject txtObj){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
-    
+
+    if(txt->txtAnim){
+        Animation_Free(txt->txtAnim->x->animation);
+        Animation_Free(txt->txtAnim->y->animation);
+        free(txt->txtAnim->x);
+        free(txt->txtAnim->y);
+        free(txt->txtAnim);
+    }
     free(txt);
 }
 

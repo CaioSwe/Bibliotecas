@@ -119,22 +119,22 @@ Vector2 getRectCenter(Rectangle rectangle){
     return center;
 }
 
-Rectangle reduceRecSizeEvenly(Rectangle rectangle, float factor){
+Rectangle increaseRecSizeEvenly(Rectangle rectangle, float factor){
     Rectangle rec = rectangle;
 
-    rec.x = rectangle.x + (rectangle.width * factor / 2);
-    rec.y = rectangle.y + (rectangle.height * factor / 2);
+    rec.x = (rectangle.x + rectangle.width / 2) - (rectangle.width * factor / 2);
+    rec.y = (rectangle.y + rectangle.height / 2) - (rectangle.height * factor / 2);
     rec.width *= factor;
     rec.height *= factor;
     
     return rec;
 }
 
-Rectangle increaseRecSizeEvenly(Rectangle rectangle, float factor){
+Rectangle reduceRecSizeEvenly(Rectangle rectangle, float factor){
     Rectangle rec = rectangle;
 
-    rec.x = (rectangle.x + rectangle.width / 2) - (rectangle.width * factor / 2);
-    rec.y = (rectangle.y + rectangle.height / 2) - (rectangle.height * factor / 2);
+    rec.x = rectangle.x + (rectangle.width * factor / 2);
+    rec.y = rectangle.y + (rectangle.height * factor / 2);
     rec.width *= factor;
     rec.height *= factor;
     
@@ -149,6 +149,8 @@ float getVector2Angle(Vector2 v1, Vector2 v2){
     
     return angle;
 }
+
+///////////////////////////////////////////////////////////////////////////////////////////////
 
 float linearFunction(float t){
     return t;
@@ -234,6 +236,8 @@ float cosineFuntion(float t){
 float spikeFunction(float t){
     return exp(-15 * fabs(t - 0.5f));
 }
+
+///////////////////////////////////////////////////////////////////////////////////////////////
 
 void createAndInsertInstance(Hash* hash, int id, Item item){
     if(*hash == NULL) *hash = criaHash(23, false, 0.75f);

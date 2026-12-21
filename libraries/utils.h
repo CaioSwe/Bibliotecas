@@ -92,14 +92,20 @@ void DrawRectangleAlpha(Rectangle rec, float f, Color color);
 Vector2 getRectCenter(Rectangle rectangle);
 
 /**
+ * @brief Aumenta o tamanho do retangulo igualmente em todos os lados (aumento centralizada).
+ * @param rectangle O retangulo a ser aumentado.
+ * @param factor O fator de aumento (0 <= factor <= 1)
+ * @return Retorna um retangulo aumentado.
+ */
+Rectangle increaseRecSizeEvenly(Rectangle rectangle, float factor);
+
+/**
  * @brief Reduz o tamanho do retangulo igualmente em todos os lados (reducao centralizada).
  * @param rectangle O retangulo a ser reduzido.
  * @param factor O fator de reducao (0 <= factor <= 1)
  * @return Retorna um retangulo reduzido.
  */
 Rectangle reduceRecSizeEvenly(Rectangle rectangle, float factor);
-
-Rectangle increaseRecSizeEvenly(Rectangle rectangle, float factor);
 
 /**
  * @brief Pega o angulo entre dois pontos no plano.
@@ -111,7 +117,7 @@ float getVector2Angle(Vector2 v1, Vector2 v2);
 
 /**
  * @brief Definição de tipo para funções de interpolação.
- * * @param t O tempo normalizado (valor entre 0 e 1).
+ * @param t O tempo normalizado (valor entre 0 e 1).
  * @return Retorna o valor da função no instante t (valor entre 0 e 1).
  */
 typedef float (*interpolationFunction)(float t);
@@ -155,12 +161,25 @@ float spikeFunction(float t);
 ///////////////////////////////////////////
 
 /**
- * Gerenciamento de memoria pela tabela Hash para as instancias de
+ * Gerenciamento de memoria por tabela Hash para as instancias de
  * todas as bibliotecas simplificadas do Raylib (libraries).
  */
 
+/**
+ * @brief Cria uma tabela hash (caso nao exista ainda) e insere o objeto item com um id para acesso.
+ * @param hash Ponteiro para a tabela hash.
+ * @param id Id do objeto (fornecido).
+ * @param item Objeto a ser inserido na tabela.
+ * @return Nao ha' retorno de algum valor.
+ */
 void createAndInsertInstance(Hash* hash, int id, Item item);
 
+/**
+ * @brief Remove uma instancia por id de uma tabela.
+ * @param hash Tabela hash.
+ * @param id Id do objeto a ser removido.
+ * @return Retorna o objeto retirado da tabela.
+ */
 Item removeInstance(Hash hash, int id);
 
 #endif

@@ -222,7 +222,7 @@ void Image_RemoveSlicing(ImageObject img){
     imgobj->nPatchOn = false;
 }
 
-static void Image_FreeInstance(ImageObject img){
+static void Image_FreeInstance(void* img){
     ImageObjectStr* imgobj = (ImageObjectStr*)img;
 
     if(imgobj->filename) free(imgobj->filename);

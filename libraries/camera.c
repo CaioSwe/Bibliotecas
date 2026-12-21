@@ -125,7 +125,7 @@ void closeCamera(MyCamera camera){
     EndMode2D();
 }
 
-static void cameraFreeInstance(MyCamera camera){
+static void cameraFreeInstance(void* camera){
     CameraStr* c = (CameraStr*)camera;
     free(c);
 }

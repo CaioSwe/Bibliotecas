@@ -472,7 +472,7 @@ static void animFreePos(PositionAnimation* pos){
     free(pos);
 }
 
-static void Animation_FreeInstance(Animation animation){
+static void Animation_FreeInstance(void* animation){
     AnimationStr* anim = (AnimationStr*)animation;
 
     if(anim->scale != NULL) animFreeScale(anim->scale);

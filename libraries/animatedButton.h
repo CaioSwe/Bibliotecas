@@ -10,7 +10,7 @@
  * dinamicos como feedback visual de redimensionamento e transicoes de estado.
  */
 
-typedef void* AnimatedButton;
+typedef struct animatedButtonStr* AnimatedButton;
 
 /**
  * @brief Inicializa uma instancia de botao animado com parametros de escala e velocidade.

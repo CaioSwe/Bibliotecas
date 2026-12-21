@@ -150,8 +150,6 @@ float getVector2Angle(Vector2 v1, Vector2 v2){
     return angle;
 }
 
-///////////////////////////////////////////////////////////////////////////////////////////////
-
 float linearFunction(float t){
     return t;
 }
@@ -236,8 +234,6 @@ float cosineFuntion(float t){
 float spikeFunction(float t){
     return exp(-15 * fabs(t - 0.5f));
 }
-
-///////////////////////////////////////////////////////////////////////////////////////////////
 
 void createAndInsertInstance(Hash* hash, int id, Item item){
     if(*hash == NULL) *hash = criaHash(23, false, 0.75f);

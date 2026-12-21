@@ -10,7 +10,7 @@
  * e renderizacao de botoes retangulares com suporte a estados de hover.
  */
 
-typedef void* Button;
+typedef struct ButtonStr* Button;
 
 /**
  * @brief Inicializa uma instancia de botao com propriedades visuais e de texto.
@@ -106,6 +106,14 @@ void Button_AssignTrueTypeFont(Button button, Font* font);
  * @param button O objeto botao a ser renderizado.
  * @return Nao ha retorno.
  */
+/**
+ * @brief Define o espacamento entre as letras do texto do botao.
+ * @param button O objeto botao a ser modificado.
+ * @param spacing O espacamento desejado.
+ * @return Nao ha' retorno de algum valor.
+ */
+void Button_SetSpacing(Button button, float spacing);
+
 void Button_Draw(Button button);
 
 /**

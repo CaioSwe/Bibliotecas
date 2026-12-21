@@ -10,7 +10,7 @@
  * em um unico objeto, oferecendo controle sobre o tempo e funcoes de interpolacao.
  */
 
-typedef void* Animation;
+typedef struct AnimationStr* Animation;
 
 /**
  * @brief Inicializa uma instancia de um gerenciador de animacoes.

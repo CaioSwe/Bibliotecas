@@ -76,7 +76,7 @@ void MathGraph_Draw(MathGraph mathGraph){
     DrawArrow((Vector2){m->frame.x, m->frame.y + m->frame.height}, (Vector2){m->frame.x, m->frame.y}, 5.0f, 5.0f, 0.0f, WHITE);
 }
 
-void MathGraph_FreeInstance(MathGraph mathGraph){
+void MathGraph_FreeInstance(void* mathGraph){
     MathGraphStr* m = (MathGraphStr*)mathGraph;
     free(m->points);
     free(m);

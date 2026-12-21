@@ -14,7 +14,7 @@
  * texto para melhor manipulacao de strings dentro do DrawText do raylib.
  */
 
-typedef TextObjectStr* TextObject;
+typedef struct TextObjectStr* TextObject;
 
 /**
  * @brief Cria uma instancia de um objeto de texto.
@@ -211,8 +211,6 @@ float Text_getPadding(TextObject txtObj);
 
 /**
  * @brief Libera a memoria alocada pelo objeto de texto criado.
- * OBS: Caso o texto tenha uma animacao associada, liberar o texto primeiro.
- * 
  * @param txtObj O objeto de texto 'a ser liberado.
  * @return Nao ha' retorno de algum valor.
  */
@@ -220,8 +218,6 @@ void Text_Free(TextObject txtObj);
 
 /**
  * @brief Libera todas as instancias de memoria alocadas pelos objetos de texto criados.
- * OBS: Caso o texto tenha uma animacao associada, liberar o texto primeiro.
- * 
  * @return Nao ha' retorno de algum valor.
  */
 void Text_FreeAll();

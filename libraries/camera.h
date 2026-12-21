@@ -9,7 +9,7 @@
  * movimento e conversao de coordenadas entre espacos de mundo e tela.
  */
 
-typedef void* MyCamera;
+typedef struct CameraStr* MyCamera;
 
 /**
  * @brief Inicializa uma instancia personalizada de camera.
@@ -61,12 +61,33 @@ Vector2 getCameraPointDelta(MyCamera camera, Vector2 delta);
  */
 void cameraZoom(MyCamera camera, float factor);
 
+/**
+ * @brief Obte'm a area do mundo visivel pela camera.
+ * @param camera O objeto de camera escolhido.
+ * @return Retorna o retangulo visivel.
+ */
 Rectangle cameraGetRec(MyCamera camera);
 
+/**
+ * @brief Ajusta posicao e zoom para enquadrar um retangulo.
+ * @param camera O objeto de camera escolhido.
+ * @param rec A area do mundo a ser exibida.
+ * @return Nao ha' retorno de algum valor.
+ */
 void cameraSetRec(MyCamera camera, Rectangle rec);
 
+/**
+ * @brief Obte'm o deslocamento (offset) da camera.
+ * @param camera O objeto de camera escolhido.
+ * @return Retorna o offset.
+ */
 Vector2 cameraGetOffset(MyCamera camera);
 
+/**
+ * @brief Obte'm o zoom atual da camera.
+ * @param camera O objeto de camera escolhido.
+ * @return Retorna o fator de zoom.
+ */
 float cameraGetZoom(MyCamera camera);
 
 /**

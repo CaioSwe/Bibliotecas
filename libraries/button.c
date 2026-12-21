@@ -55,7 +55,8 @@ Button Button_Init(const char* text, int fontsize, Vector2 position, Color textF
     btn->textHover = textHover;
     btn->fillHover = fillHover;
 
-    strncpy(btn->text, text, MAX_STRSIZE);
+    strncpy(btn->text, text, MAX_STRSIZE - 1);
+    btn->text[MAX_STRSIZE - 1] = '\0';
 
     Button_FitSizeToTextsize((Button)btn);
 

@@ -11,7 +11,7 @@
  * escala, rotacao e a'reas de origem/destino (pro).
  */
 
-typedef void* ImageObject;
+typedef struct ImageObjectStr* ImageObject;
 
 /**
  * @brief Inicializa um objeto de imagem a partir de um arquivo.

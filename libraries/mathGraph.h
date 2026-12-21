@@ -12,7 +12,7 @@
  * facilitando a exibicao de curvas e dados dentro de um quadro (frame) especifico.
  */
 
-typedef void* MathGraph;
+typedef struct MathGraphStr* MathGraph;
 
 /**
  * @brief Inicializa uma instancia de um grafico matema'tico.

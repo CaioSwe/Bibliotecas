@@ -75,6 +75,7 @@ void Directory_FreeFilesInfo(FilesInfo filesInfo){
         free(finfo->fileNames[i]);
     }
 
+    free(finfo->fileNames);
     free(finfo);
 }
 

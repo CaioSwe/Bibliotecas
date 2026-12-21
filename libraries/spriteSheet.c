@@ -280,7 +280,7 @@ void SpriteSheet_DrawInstance(SpriteSheet spriteSheet, AnimatedSpriteSheetInstan
     Image_DrawManually(s->image, an->source, an->destination);
 }
 
-static void SpriteSheet_FreeInstance(SpriteSheet spriteSheet){
+static void SpriteSheet_FreeInstance(void* spriteSheet){
     spriteSheetStr* s = (spriteSheetStr*)spriteSheet;
 
     Image_Free(s->image);

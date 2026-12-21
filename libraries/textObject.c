@@ -12,7 +12,7 @@
 Hash TxtAllInstances = NULL;
 
 typedef struct TextAnimationResourcesStr{
-    Animation* animation;
+    Animation animation;
     float letterDelta;
 } TextAnimationResourcesStr;
 
@@ -188,6 +188,17 @@ void Text_AssignTrueTypeFont(TextObject txtObj, Font* font){
     Text_UpdateRec(txtObj);
 }
 
+static void Text_FreeAnimation(TextObjectStr* txt){
+    if(txt->txtAnim == NULL) return;
+
+    Animation_Free(txt->txtAnim->x->animation);
+    Animation_Free(txt->txtAnim->y->animation);
+    free(txt->txtAnim->x);
+    free(txt->txtAnim->y);
+    free(txt->txtAnim);
+    txt->txtAnim = NULL;
+}
+
 static TextAnimationResourcesStr* Text_InitAnimationResources(TextObjectStr* txt, interpolationFunction interFunc, float letterDelta){
     TextAnimationResourcesStr* tar = (TextAnimationResourcesStr*)malloc(sizeof(TextAnimationResourcesStr));
 
@@ -203,6 +214,7 @@ static TextAnimationResourcesStr* Text_InitAnimationResources(TextObjectStr* txt
 void Text_AddAnimation(TextObject txtObj, interpolationFunction interFuncX, float letterDeltaX, interpolationFunction interFuncY, float letterDeltaY){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
     
+    Text_FreeAnimation(txt);
     txt->txtAnim = (TextAnimationStr*)malloc(sizeof(TextAnimationStr));
     
     txt->txtAnim->x = Text_InitAnimationResources(txt, interFuncX, letterDeltaX);
@@ -298,16 +310,10 @@ float Text_getPadding(TextObject txtObj){
     return txt->padding;
 }
 
-static void Text_FreeInstance(TextObject txtObj){
+static void Text_FreeInstance(void* txtObj){
     TextObjectStr* txt = (TextObjectStr*)txtObj;
-
-    if(txt->txtAnim){
-        Animation_Free(txt->txtAnim->x->animation);
-        Animation_Free(txt->txtAnim->y->animation);
-        free(txt->txtAnim->x);
-        free(txt->txtAnim->y);
-        free(txt->txtAnim);
-    }
+    
+    Text_FreeAnimation(txt);
     free(txt);
 }
 
